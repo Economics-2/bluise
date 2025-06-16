@@ -1,190 +1,76 @@
-import { Configuration } from '@nuxt/types';
-import fg from 'fast-glob';
-import settings from './app/content/settings/general.json';
-import manifest from './app/content/settings/manifest.json';
+import { Configuration } from '@nuxt/types'
 
-const nuxtConfig: Configuration = {
-  /*
-   ** Headers of the page
-   */
+const config: Configuration = {
+  srcDir: 'app/',
+
+  // Global page headers
   head: {
-    titleTemplate: `%s ${settings.titleTemplate}`,
-    title: settings.title,
+    title: 'Bluise',
+    titleTemplate: '%s | Bluise',
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { hid: 'description', name: 'description', content: settings.seoDescription },
-      {
-        hid: 'og:title',
-        property: 'og:title',
-        content: `${settings.title} ${settings.titleTemplate}`,
-      },
-      {
-        hid: 'og:description',
-        property: 'og:description',
-        content: settings.seoDescription,
-      },
-      {
-        hid: 'og:image',
-        property: 'og:image',
-        content: settings.seoMetaImage,
-      },
+      { hid: 'description', name: 'description', content: 'Bluise blog and platform' }
     ],
-    script: [{ src: 'https://identity.netlify.com/v1/netlify-identity-widget.js', defer: true }],
     link: [
-      {
-        rel: 'preconnect',
-        href: 'https://d33wubrfki0l68.cloudfront.net',
-      },
-    ],
+      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }
+    ]
   },
 
-  srcDir: 'app/',
-
-  /*
-   ** Customize the progress-bar color
-   */
-  loading: { color: settings.loadingColor },
-
-  /*
-   ** Global CSS
-   */
+  // Global CSS
   css: ['@/assets/css/main.scss'],
 
-  styleResources: {
-    scss: ['~assets/css/_variables.scss', '~assets/css/_mixins.scss'],
-  },
-
-  generate: {
-    subFolders: false,
-
-    routes: [
-      ...fg.sync(['./app/content/blog/**.json', './app/content/pages/**.json']).map(url => ({
-        route: url.replace(/^.\/app\/content(\/pages)?|.json$/gi, ''),
-        payload: require(url),
-      })),
-    ],
-  },
-
-  /*
-   ** Plugins to load before mounting the App
-   */
+  // Plugins to run before rendering page
   plugins: [],
 
-  /*
-   ** Nuxt.js modules
-   */
-  modules: ['@nuxtjs/pwa', '@nuxtjs/style-resources', '@nuxtjs/markdownit'],
+  // Auto import components (if using Nuxt 2.13+)
+  components: true,
 
-
-  markdownit: {
-    preset: 'default',
-
-    injected: true,
-
-    // Convert '\n' in paragraphs into <br>
-    breaks: true,
-
-    // Enable HTML tags in source
-    html: true,
-
-    // Enable some language-neutral replacement + quotes beautification
-    typographer: true,
-  },
-
-  workbox: {
-    runtimeCaching: [
-      {
-        urlPattern: 'https://d33wubrfki0l68.cloudfront.net/.*',
-        handler: 'cacheFirst',
-      },
-    ],
-  },
-
-  pwa: {
-    icon: {
-      iconSrc: `app/static${settings.icon}`,
-    },
-  },
-
-  manifest: {
-    name: manifest.name,
-    short_name: manifest.shortName,
-    description: manifest.description,
-    theme_color: manifest.themeColor,
-    background_color: manifest.backgroundColor,
-    lang: manifest.lang || 'en',
-  },
-
-  meta: {
-    ogTitle: false,
-    ogDescription: false,
-  },
-
-  // Serve both, the modern bundle <script type="module"> and the legacy bundle <script nomodule> scripts,
-  // also provide a <link rel="modulepreload"> for the modern bundle.
-  // Every browser that understands the module type will load the modern bundle while older browsers fall back to the legacy (transpiled) one.
-  ...(process.env.NODE_ENV === 'production' && {
-    modern: 'client',
-  }),
-
+  // Nuxt.js dev-modules
   buildModules: [
-    [
-      '@nuxt/typescript-build',
-      {
-        typeCheck: false,
-        ignoreNotFoundWarnings: true,
-      },
-    ],
-    '@nuxtjs/eslint-module',
-    '@nuxtjs/tailwindcss',
+    '@nuxt/typescript-build',
+    '@nuxtjs/tailwindcss'
   ],
 
-  build: {
-    html: {
-      minify: {
-        removeOptionalTags: false,
-        collapseWhitespace: true,
-        decodeEntities: true,
+  // Nuxt.js modules
+  modules: [
+    '@nuxtjs/pwa',
+    '@nuxtjs/style-resources',
+    '@nuxtjs/markdownit'
+  ],
 
-        // CSS & JS are already optimised with TerserWebpack & OptimizeCSSAssetsPlugin
-        minifyCSS: false,
-        minifyJS: false,
-        processConditionalComments: true,
-        removeEmptyAttributes: true,
-        removeRedundantAttributes: true,
-        trimCustomFragments: true,
-        useShortDoctype: true,
-      },
-    },
-
-    publicPath: process.env.npm_lifecycle_event === 'generate' ? '/pwa/' : '/_nuxt/',
-
-    devtools: process.env.NODE_ENV !== 'production',
-
-    optimization: {
-      splitChunks: {
-        name: true,
-      },
-      runtimeChunk: true,
-    },
-
-    // Split chunks
-    splitChunks: {
-      layouts: true,
-      pages: true,
-      commons: true,
-    },
-
-    parallel: process.env.NODE_ENV !== 'production',
-
-    extractCSS: process.env.NODE_ENV === 'production',
-
-    // Extend webpack config
-    extend(config, { isDev }): void {
-      config.devtool = isDev ? 'eval-source-map' : false;
-    },
+  // Style resources for SCSS
+  styleResources: {
+    scss: [
+      '@/assets/css/_variables.scss',
+      '@/assets/css/_mixins.scss'
+    ]
   },
-};
 
-export default nuxtConfig;
+  // Markdown-it configuration
+  markdownit: {
+    preset: 'default',
+    injected: true,
+    breaks: true,
+    html: true,
+    typographer: true
+  },
+
+  // PWA module configuration
+  pwa: {
+    manifest: {
+      name: 'Bluise',
+      short_name: 'Bluise',
+      lang: 'en'
+    }
+  },
+
+  // Build configuration
+  build: {
+    extend(config, ctx) {
+      // Custom webpack config here
+    }
+  }
+}
+
+export default config
