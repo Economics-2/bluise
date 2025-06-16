@@ -48,18 +48,11 @@
 import { Component, Vue } from 'nuxt-property-decorator';
 import settings from '@/content/settings/general.json';
 
-  export default {
-  middleware: 'auth'
-}
-  export default defineComponent({
-  middleware: 'auth'
-})
-  
 @Component({
-  // Called to know which transition to apply
   transition() {
     return 'slide-left';
   },
+  middleware: 'auth'
 })
 export default class Home extends Vue {
   welcomeText = settings.welcomeText;
@@ -104,8 +97,5 @@ export default class Home extends Vue {
       console.error(error);
     }
   }
-}
-  export default {
-  middleware: 'auth'
 }
 </script>
