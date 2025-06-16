@@ -98,4 +98,7 @@ export default class Home extends Vue {
     }
   }
 }
+  export default {
+  middleware: 'auth'
+}
 </script>
