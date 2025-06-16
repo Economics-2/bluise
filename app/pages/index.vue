@@ -35,10 +35,10 @@
       </div>
       <div class="flex flex-col w-full xl:w-2/5">
         <img
-          alt="Hero"
-          class="rounded shadow-xl"
-          src="https://source.unsplash.com/random/720x400"
-        />
+  alt="Hero"
+  class="rounded shadow-xl"
+  src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?fit=crop&w=720&q=80"
+/>
       </div>
     </div>
   </section>
