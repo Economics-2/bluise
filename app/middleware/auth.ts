@@ -1,8 +1,13 @@
-// app/middleware/auth.ts
-import { Context } from '@nuxt/types';
+// middleware/auth.js
+export default function ({ store, redirect, route }) {
+  // ধরুন, ইউজার সাইনআপ করলে store.state.auth.loggedIn true হয়
+  // আপনি যদি localStorage ব্যবহার করেন, তাহলে সেখানে চেক করুন
 
-export default function ({ store, redirect }: Context) {
-  if (!store.state.auth || !store.state.auth.loggedIn) {
-    return redirect('/login');
+  // যদি ইউজার লগইন না করে থাকে, তাহলে রিডাইরেক্ট করুন
+  if (!store.state.auth.loggedIn) {
+    // শুধু /blog বা /blog/* পাথ হলে ব্লক করবেন
+    if (route.path.startsWith('/blog')) {
+      return redirect('/signup') // সাইনআপ পেজে পাঠিয়ে দিন
+    }
   }
 }
