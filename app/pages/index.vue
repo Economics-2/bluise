@@ -51,6 +51,9 @@ import settings from '@/content/settings/general.json';
   export default {
   middleware: 'auth'
 }
+  export default defineComponent({
+  middleware: 'auth'
+})
   
 @Component({
   // Called to know which transition to apply
