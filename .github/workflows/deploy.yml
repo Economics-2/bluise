@@ -1,13 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy Nuxt to GitHub Pages
 
 on:
-  # শুধুমাত্র master ব্রাঞ্চে কোড পুশ হলে এটি কাজ করবে
   push:
     branches: ["master"]
-  # GitHub থেকে ম্যানুয়ালি রান করার জন্য
   workflow_dispatch:
 
-# GitHub Pages-এ ডেপ্লয় করার পারমিশন
 permissions:
   contents: read
   pages: write
@@ -19,15 +16,17 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # পুরনো প্যাকেজ সাপোর্ট করার জন্য পুরনো লিনাক্স সার্ভার ব্যবহার করা হলো
+    runs-on: ubuntu-20.04 
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v3
         with:
-          node-version: "20"
+          # ৬-৭ বছরের পুরনো প্রজেক্টের জন্য Node 14 সবচেয়ে নিরাপদ
+          node-version: "14" 
           cache: 'npm'
 
       - name: Install Dependencies
@@ -39,7 +38,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.output/public'  # 'dist' এর বদলে ঠিক এই লেখাটি দিন
+          path: 'dist'
 
   deploy:
     environment:
