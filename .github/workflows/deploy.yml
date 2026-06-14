@@ -39,10 +39,7 @@ jobs:
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # আপনার প্রোজেক্টের ভার্সন অনুযায়ী নিচের path টি ঠিক করে নিন:
-          # Nuxt 2 বা Vue CLI হলে 'dist' রাখুন।
-          # Nuxt 3 হলে '.output/public' করে দিন।
-          path: 'dist'
+          path: '.output/public'  # 'dist' এর বদলে ঠিক এই লেখাটি দিন
 
   deploy:
     environment:
