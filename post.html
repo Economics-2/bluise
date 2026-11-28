@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পোস্ট — Bluise Blog</title>
+<meta name="description" content="Bluise Blog-এর পোস্ট।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">Bluise<span>Blog</span></a>
+    <nav class="main">
+      <a href="index.html">হোম</a>
+      <a href="about.html">সম্পর্কে</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 ডার্ক মোড</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="post-holder"></div>
+  <nav class="post-nav" id="post-nav"></nav>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> Bluise Blog — Md. Monjurul Haque</span>
+    <span>Jiauddin School &amp; College, Kishoreganj</span>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="posts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

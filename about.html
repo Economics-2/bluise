@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সম্পর্কে — Bluise Blog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">Bluise<span>Blog</span></a>
+    <nav class="main">
+      <a href="index.html">হোম</a>
+      <a href="about.html">সম্পর্কে</a>
+      <a href="contact.html">যোগাযোগ</a>
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 ডার্ক মোড</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="page">
+    <h1>আমার সম্পর্কে</h1>
+    <p>আসসালামু আলাইকুম। আমি <strong>Md. Monjurul Haque</strong>, অর্থনীতি বিভাগের প্রভাষক, <strong>Jiauddin School &amp; College, Kishoreganj</strong>।</p>
+    <p>এই ব্লগে আমি HSC অর্থনীতি, বাংলাদেশের অর্থনীতি এবং শিক্ষার্থীদের পড়াশোনার কৌশল নিয়ে সহজ বাংলায় লিখি। অর্থনীতির কঠিন ধারণাগুলোকে সহজ ভাষায়, বাস্তব উদাহরণ দিয়ে বোঝানোই এই ব্লগের উদ্দেশ্য।</p>
+    <p>শিক্ষার্থী, শিক্ষক কিংবা অর্থনীতিতে আগ্রহী যে কেউ এখান থেকে উপকৃত হবেন বলে আশা করি। কোনো প্রশ্ন বা পরামর্শ থাকলে <a href="contact.html">যোগাযোগ পেজ</a> থেকে বার্তা পাঠাতে পারেন।</p>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year"></span> Bluise Blog — Md. Monjurul Haque</span>
+    <span>Jiauddin School &amp; College, Kishoreganj</span>
+  </div>
+</footer>
+
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="posts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

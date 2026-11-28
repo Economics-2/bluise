@@ -1,0 +1,119 @@
+/* Bluise Blog — স্টাইল */
+:root{
+  --bg:#f7f8fa; --surface:#ffffff; --text:#1c2430; --muted:#5b6b7f;
+  --accent:#2563eb; --accent-soft:#e8effc; --border:#e3e8ef;
+  --shadow:0 2px 10px rgba(20,40,80,.07); --radius:14px;
+}
+html[data-theme="dark"]{
+  --bg:#0f141b; --surface:#171f2a; --text:#e8edf4; --muted:#9fb0c3;
+  --accent:#6aa3ff; --accent-soft:#1d2c44; --border:#263242;
+  --shadow:0 2px 10px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.75; font-size:17px;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+
+/* হেডার */
+header.site{
+  background:var(--surface); border-bottom:1px solid var(--border);
+  position:sticky; top:0; z-index:50;
+}
+.header-in{display:flex; align-items:center; gap:18px; padding:14px 0; flex-wrap:wrap}
+.logo{font-size:26px; font-weight:700; color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main{display:flex; gap:16px; margin-left:auto; flex-wrap:wrap; align-items:center}
+nav.main a{color:var(--text); font-weight:500}
+.theme-btn{
+  background:var(--accent-soft); color:var(--text); border:1px solid var(--border);
+  border-radius:999px; padding:6px 14px; cursor:pointer; font:inherit; font-size:15px;
+}
+
+/* হিরো */
+.hero{padding:44px 0 8px; text-align:center}
+.hero h1{font-size:38px; margin:0 0 8px}
+.hero p{color:var(--muted); margin:0; font-size:19px}
+
+/* কন্ট্রোল: সার্চ + ক্যাটাগরি */
+.controls{display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 6px; align-items:center}
+.search-box{flex:1 1 260px; display:flex}
+.search-box input{
+  width:100%; padding:12px 16px; border:1px solid var(--border); border-radius:10px;
+  background:var(--surface); color:var(--text); font:inherit; font-size:16px;
+}
+.chips{display:flex; gap:8px; flex-wrap:wrap}
+.chip{
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  padding:8px 16px; border-radius:999px; cursor:pointer; font:inherit; font-size:15px;
+}
+.chip.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+.result-count{color:var(--muted); font-size:15px; margin:10px 0 0}
+
+/* পোস্ট কার্ড গ্রিড */
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:22px; margin:22px 0 34px}
+.card{
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:22px; display:flex; flex-direction:column; gap:10px;
+}
+.card h2{font-size:21px; margin:0; line-height:1.45}
+.card h2 a{color:var(--text)}
+.card .excerpt{color:var(--muted); margin:0; flex:1}
+.meta{color:var(--muted); font-size:14px; display:flex; gap:12px; flex-wrap:wrap}
+.cat-badge{
+  background:var(--accent-soft); color:var(--accent); border-radius:999px;
+  padding:2px 12px; font-size:13.5px; font-weight:600;
+}
+.tags{display:flex; gap:6px; flex-wrap:wrap}
+.tag{font-size:13px; color:var(--muted); border:1px solid var(--border); border-radius:999px; padding:1px 10px}
+.read-more{font-weight:600}
+.empty{grid-column:1/-1; text-align:center; color:var(--muted); padding:40px 0}
+
+/* পেজিনেশন */
+.pager{display:flex; gap:8px; justify-content:center; margin:6px 0 46px; flex-wrap:wrap}
+.pager button{
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  padding:8px 16px; border-radius:10px; cursor:pointer; font:inherit;
+}
+.pager button.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+.pager button:disabled{opacity:.45; cursor:default}
+
+/* একক পোস্ট */
+article.post{max-width:760px; margin:36px auto 50px; background:var(--surface);
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 34px}
+article.post h1{font-size:32px; line-height:1.4; margin:8px 0 12px}
+article.post .body p{margin:0 0 18px; text-align:justify}
+.post-nav{display:flex; justify-content:space-between; gap:14px; max-width:760px; margin:0 auto 50px; flex-wrap:wrap}
+.post-nav a{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 16px; color:var(--text)}
+
+/* সাধারণ পেজ */
+.page{max-width:760px; margin:36px auto 50px; background:var(--surface);
+  border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); padding:36px 34px}
+.page h1{margin-top:0}
+form.contact{display:grid; gap:14px; margin-top:18px}
+form.contact label{font-weight:600; display:grid; gap:6px}
+form.contact input, form.contact textarea{
+  padding:12px 14px; border:1px solid var(--border); border-radius:10px;
+  background:var(--bg); color:var(--text); font:inherit;
+}
+form.contact button{
+  background:var(--accent); color:#fff; border:0; border-radius:10px;
+  padding:12px 22px; font:inherit; font-weight:600; cursor:pointer; justify-self:start;
+}
+.note{color:var(--muted); font-size:14.5px}
+
+/* ফুটার */
+footer.site{border-top:1px solid var(--border); background:var(--surface); padding:26px 0; margin-top:10px}
+footer.site .wrap{display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between; color:var(--muted); font-size:15px}
+
+@media (max-width:640px){
+  .hero h1{font-size:30px}
+  article.post,.page{padding:26px 20px}
+  article.post h1{font-size:26px}
+  nav.main{margin-left:0}
+}

@@ -1,61 +1,63 @@
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gomah/bluise)
+# Bluise Blog — অর্থনীতি ও শিক্ষা নিয়ে সহজ বাংলায় ব্লগ
 
-# Bluise - A Nuxt.js & Netlify CMS boilerplate.
+Md. Monjurul Haque (প্রভাষক, অর্থনীতি বিভাগ — Jiauddin School & College, Kishoreganj)-এর ব্যক্তিগত ব্লগ। HSC অর্থনীতি, বাংলাদেশের অর্থনীতি ও পড়াশোনার কৌশল নিয়ে সহজ বাংলায় লেখা।
 
-I wanted to explore Netlify CMS & Tailwind CSS, ended up creating this boilerplate.
+> এই রিপোতে আগে একটি পুরোনো Nuxt.js + Netlify CMS বয়লারপ্লেট ছিল (`app/` ফোল্ডারে এখনো আছে)। ব্লগটি এখন **বিল্ড ছাড়াই** চলা স্ট্যাটিক সাইট হিসেবে রিপোর রুটে তৈরি করা হয়েছে — কোনো npm/yarn লাগবে না।
 
-So far we've got:
+## ফিচার
 
-- Blog w/ posts, including pagination.
-- Configurable manifest & global settings.
-- CSS Markdown (Thanks to [https://github.com/iandinwoodie/github-markdown-tailwindcss/blob/master/markdown.css]).
-- Dynamic pages.
-- PWA ready.
-- SEO ready for posts & pages.
-- Signup form (using Netlify Forms).
-- Tools (Commitlint, Husky).
-- Typescript.
+- পোস্টের তালিকা কার্ড আকারে (হোম পেজ)
+- একক পোস্ট পেজ (`post.html?slug=...`)
+- ক্যাটাগরি ফিল্টার ও সার্চ বক্স
+- পেজিনেশন (পেজে ৬টি পোস্ট)
+- পড়ার সময় (reading time) ও বাংলা তারিখ
+- ডার্ক/লাইট মোড টগল
+- মোবাইল-বান্ধব রেসপন্সিভ ডিজাইন, বাংলা ফন্ট (Hind Siliguri / Noto Sans Bengali)
+- সম্পর্কে ও যোগাযোগ পেজ (যোগাযোগ ফর্ম ইমেইল অ্যাপ দিয়ে বার্তা পাঠায়)
 
-Few things I'd like to add in the future:
+## ফাইলসমূহ
 
-- Contact form under \_slug.
-- Dynamic sections/widgets.
-- Responsive CSS markdown.
-- Tests
+| ফাইল | কাজ |
+|---|---|
+| `index.html` | ব্লগের হোম পেজ |
+| `post.html` | একক পোস্টের পেজ |
+| `about.html` | সম্পর্কে পেজ |
+| `contact.html` | যোগাযোগ পেজ |
+| `posts.js` | **সব পোস্টের ডেটা** (নতুন পোস্ট এখানে যোগ করুন) |
+| `app.js` | ব্লগের লজিক (সার্চ, ফিল্টার, পেজিনেশন, থিম) |
+| `style.css` | ডিজাইন |
 
-## Quickstart
+## নতুন পোস্ট যোগ করা
 
-### Prerequisites
+`posts.js` ফাইলের `POSTS` তালিকার **সবার উপরে** একটি নতুন ব্লক যোগ করুন:
 
-- [Yarn](https://yarnpkg.com/lang/en/docs/install/#mac-tab)
-- [Node.js](https://nodejs.org/en/)
-
-```bash
-# ensure you have the prerequisites
-# install
-brew install node && brew install yarn
-
-# OR update
-brew update && brew upgrade && brew install yarn
-
-# install dependencies
-yarn install
-
-# serve with hot reload at localhost:3000
-yarn dev
-
-# build for production with minification
-yarn generate
-
-# run all tests
-yarn test
+```js
+{
+  slug: "my-new-post",              // ইংরেজিতে, হাইফেন দিয়ে (URL-এ দেখাবে)
+  title: "পোস্টের শিরোনাম",
+  date: "2026-12-01",               // YYYY-MM-DD
+  category: "বাংলাদেশের অর্থনীতি",   // নতুন ক্যাটাগরি দিলে ফিল্টারে নিজে থেকেই আসবে
+  tags: ["ট্যাগ১", "ট্যাগ২"],
+  excerpt: "পোস্টের ১-২ লাইনের সারসংক্ষেপ",
+  body: "প্রথম অনুচ্ছেদ...\n\nদ্বিতীয় অনুচ্ছেদ... **বোল্ড** করতে এভাবে লিখুন।"
+},
 ```
 
-### Using Netlify CMS
+অনুচ্ছেদ আলাদা করতে `\n\n` ব্যবহার করুন। সংরক্ষণ করে GitHub-এ পুশ করলেই পোস্ট লাইভ হয়ে যাবে।
 
-1. Deploy to Netlify.
-2. Enable Identity under Settings.
-3. Configure registration preferences & external providers if needed.
-4. Enable Git Gateway.
+## লোকালি চালানো
 
-_Note: You'll need to specify the Netlify URL when browsing the admin page locally._
+```bash
+python3 -m http.server 8000
+# ব্রাউজারে http://localhost:8000
+```
+
+## ডিপ্লয় (লাইভ করা)
+
+**GitHub Pages:** রিপোর Settings → Pages → Source: *Deploy from a branch* → Branch: `master` / `/ (root)` → Save। কিছুক্ষণ পর সাইট পাওয়া যাবে: `https://economics-2.github.io/bluise/`
+
+**Netlify:** Netlify-তে "Add new site → Import from Git" দিয়ে এই রিপো সিলেক্ট করুন; build command খালি রাখুন, publish directory রুট (`.`) রাখুন।
+
+## লাইসেন্স
+
+মূল বয়লারপ্লেটের LICENSE ফাইল অপরিবর্তিত আছে।
